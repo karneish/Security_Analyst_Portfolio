@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { navLinks, profile } from '../data/portfolio';
 import { Close, Download, Github, Linkedin, Mail, Menu } from './Icons';
 import ScrollProgress from './ScrollProgress';
+import ThemeToggle from './ThemeToggle';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -84,6 +85,8 @@ export default function Navbar() {
               <Download size={14} />
               <span>Résumé</span>
             </a>
+
+            <ThemeToggle />
 
             <button
               type="button"

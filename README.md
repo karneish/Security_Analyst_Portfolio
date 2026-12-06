@@ -73,8 +73,8 @@ Credentials → Education → Contact → Footer
 ```
 
 Features include an active-section nav, a full-screen mobile menu, animated terminal profile,
-scroll progress bar, back-to-top control, copy-to-clipboard email, IST clock, and
-`prefers-reduced-motion` fallbacks.
+scroll progress bar, back-to-top control, copy-to-clipboard email, IST clock, a light/dark theme
+toggle, brutalist square controls and panels, and `prefers-reduced-motion` fallbacks.
 
 ## Accessibility
 

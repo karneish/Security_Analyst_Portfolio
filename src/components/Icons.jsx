@@ -211,3 +211,16 @@ export const Fax = (props) => (
     <path d="M9 11h6M9 14h3" />
   </Svg>
 );
+
+export const Sun = (props) => (
+  <Svg {...props}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m10.8 10.8 1.4 1.4M19.1 4.9l-1.4 1.4m-10.8 10.8-1.4 1.4" />
+  </Svg>
+);
+
+export const Moon = (props) => (
+  <Svg {...props}>
+    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5A8.5 8.5 0 0 1 20.5 14.5Z" />
+  </Svg>
+);

@@ -3,7 +3,6 @@ import { ArrowUpRight } from './Icons';
 import ProjectVisual from './ProjectVisual';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
-import TiltCard from './TiltCard';
 
 export default function Projects() {
   return (
@@ -23,7 +22,7 @@ export default function Projects() {
         <div className="projects-list">
           {projects.map((project, index) => (
             <Reveal key={project.id} delay={index * 120}>
-              <TiltCard className={`project-card project-card--${project.accent}`}>
+              <article className={`project-card project-card--${project.accent}`}>
                 <div className="project-card__body">
                   <div className="project-card__meta">
                     <span className="project-card__index">{project.index}</span>
@@ -74,7 +73,7 @@ export default function Projects() {
                     <span>{project.visual === 'graph' ? '3-MODEL ENSEMBLE' : 'CVSS PRIORITIZED'}</span>
                   </div>
                 </div>
-              </TiltCard>
+              </article>
             </Reveal>
           ))}
         </div>

@@ -63,7 +63,7 @@ export default function Navbar() {
             <a href="#top" className="brand" onClick={() => setOpen(false)}>
               <span className="brand__mark">KS</span>
               <span className="brand__text">
-                ://<span>karneish</span>
+                KARNEISH<span>//SEC</span>
               </span>
             </a>
 

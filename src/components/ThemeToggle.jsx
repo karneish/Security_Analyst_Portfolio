@@ -1,15 +1,26 @@
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from './Icons';
 
+const THEME_COLOR = {
+  dark: '#0d0d10',
+  light: '#f3efe3',
+};
+
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(() => {
-    const saved = typeof window === 'undefined' ? 'dark' : window.localStorage.getItem('theme');
+    if (typeof document !== 'undefined' && document.documentElement.dataset.theme) {
+      return document.documentElement.dataset.theme;
+    }
+    if (typeof window === 'undefined') return 'dark';
+    const saved = window.localStorage.getItem('theme');
     if (saved === 'dark' || saved === 'light') return saved;
     return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   });
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEME_COLOR[theme]);
     try {
       window.localStorage.setItem('theme', theme);
     } catch {
@@ -29,7 +40,7 @@ export default function ThemeToggle() {
       aria-pressed={theme === 'light'}
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
     >
-      {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+      {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
     </button>
   );
 }

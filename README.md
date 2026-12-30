@@ -1,15 +1,16 @@
 # Karneish S — Cybersecurity Portfolio
 
-A single-page cybersecurity analyst portfolio built as a "SOC console × brutalist editorial"
-experience. Dark void theme, neon green/cyan/violet accents, glass panels, hard borders, a
-live-feeling terminal, and scroll-driven reveals.
+A single-page cybersecurity analyst portfolio built as a **neo-brutalist editorial** experience:
+thick ink borders, hard offset shadows, flat acid-lime / electric-blue / pink / orange / yellow
+color blocks, chunky display typography, a live-feeling terminal, and scroll-driven reveals —
+with fully themed light and dark modes.
 
 ## Stack
 
 - [React 19](https://react.dev/)
 - [Vite 8](https://vite.dev/)
 - [Tailwind CSS v4](https://tailwindcss.com/) via `@tailwindcss/vite`
-- Self-hosted Space Grotesk + JetBrains Mono (`@fontsource-variable`)
+- Self-hosted Archivo Black, Space Grotesk, and JetBrains Mono (`@fontsource` / `@fontsource-variable`)
 
 No animation library, UI kit, backend, or contact form — the site is fully static.
 
@@ -45,6 +46,14 @@ The resume and public asset URLs use Vite's base path, so they keep working unde
 
 No redirects or server runtime are needed.
 
+## Theming
+
+The neo-brutalist design system is driven by CSS custom properties in
+[`src/index.css`](src/index.css): warm paper light theme and near-black dark theme, each with its
+own ink, paper, accent, grid, and shadow tokens. The theme toggle stores the choice in
+`localStorage`, updates `data-theme` on the root element and the `theme-color` meta tag, and an
+inline script in `index.html` applies the saved (or system-preferred) theme before first paint.
+
 ## Editing content
 
 All copy, roles, projects, skills, certifications, achievements, education, and links live in
@@ -59,7 +68,7 @@ Key files:
 | `src/components/` | Page sections and visual components |
 | `src/index.css` | Design tokens, layout, animations, responsive rules |
 | `public/resume.pdf` | Résumé served by the download buttons |
-| `public/favicon.svg` | Monogram favicon |
+| `public/favicon.svg` | Brutalist KS monogram favicon |
 | `public/noise.svg` | Background grain texture |
 
 To update the downloadable résumé, replace `public/resume.pdf` (and optionally the source PDF
@@ -74,7 +83,7 @@ Credentials → Education → Contact → Footer
 
 Features include an active-section nav, a full-screen mobile menu, animated terminal profile,
 scroll progress bar, back-to-top control, copy-to-clipboard email, IST clock, a light/dark theme
-toggle, brutalist square controls and panels, and `prefers-reduced-motion` fallbacks.
+toggle, flat color-blocked panels, hard offset shadows, and `prefers-reduced-motion` fallbacks.
 
 ## Accessibility
 

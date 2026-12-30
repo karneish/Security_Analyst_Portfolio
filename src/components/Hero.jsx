@@ -19,7 +19,7 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={90}>
-            <p className="hero__eyebrow">[ CYBERSECURITY ANALYST // SECURITY CONSOLE ]</p>
+            <p className="hero__eyebrow">[ CYBERSECURITY ANALYST // PORTFOLIO 2026 ]</p>
           </Reveal>
 
           <Reveal delay={140}>
@@ -111,7 +111,7 @@ export default function Hero() {
       </div>
 
       <a className="hero__scroll" href="#about">
-        <span>SCROLL TO DECRYPT</span>
+        <span>SCROLL DOWN</span>
         <span className="hero__scroll-line" aria-hidden="true" />
       </a>
     </section>

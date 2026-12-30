@@ -1,9 +1,9 @@
 const GRAPH_NODES = [
-  { x: 160, y: 140, r: 11, label: 'TPNE', color: '#00ff9c' },
-  { x: 62, y: 58, r: 6, label: 'XGB', color: '#00d9ff' },
-  { x: 258, y: 62, r: 6, label: 'HGB', color: '#8b5cf6' },
-  { x: 52, y: 222, r: 6, label: 'ET', color: '#00ff9c' },
-  { x: 262, y: 218, r: 6, label: 'SSL', color: '#00d9ff' },
+  { x: 160, y: 140, r: 12, label: 'TPNE' },
+  { x: 62, y: 58, r: 6.5, label: 'XGB' },
+  { x: 258, y: 62, r: 6.5, label: 'HGB' },
+  { x: 52, y: 222, r: 6.5, label: 'ET' },
+  { x: 262, y: 218, r: 6.5, label: 'SSL' },
 ];
 
 const GRAPH_EDGES = [
@@ -18,15 +18,6 @@ const GRAPH_EDGES = [
 export function GraphVisual() {
   return (
     <svg className="graph-visual" viewBox="0 0 320 290" role="presentation" aria-hidden="true">
-      <defs>
-        <radialGradient id="graph-center-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#00ff9c" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#00ff9c" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <circle cx="160" cy="140" r="104" fill="url(#graph-center-glow)" />
-
       <g className="graph-visual__edges">
         {GRAPH_EDGES.map(([x1, y1, x2, y2]) => (
           <line key={`${x1}-${y1}-${x2}-${y2}`} x1={x1} y1={y1} x2={x2} y2={y2} />
@@ -34,7 +25,7 @@ export function GraphVisual() {
       </g>
 
       <g className="graph-visual__labels">
-        <text x="160" y="281" textAnchor="middle">
+        <text x="160" y="282" textAnchor="middle">
           multi-round adversarial graph
         </text>
       </g>
@@ -45,23 +36,22 @@ export function GraphVisual() {
             className="graph-node__halo"
             cx={node.x}
             cy={node.y}
-            r={node.r + 7}
-            fill={node.color}
-            opacity="0.12"
+            r={node.r + 8}
             style={{ animationDelay: `${index * 0.45}s` }}
           />
           <circle
+            className="graph-node__ring"
             cx={node.x}
             cy={node.y}
             r={node.r}
-            fill="#050807"
-            stroke={node.color}
-            strokeWidth="1.5"
+            fill="#fbf9f1"
+            stroke="#0d0d0f"
+            strokeWidth="3"
           />
-          <circle cx={node.x} cy={node.y} r={node.r / 3} fill={node.color} opacity="0.8" />
+          <circle cx={node.x} cy={node.y} r={Math.max(node.r / 3, 3)} fill="#0d0d0f" />
           <text
             x={node.x}
-            y={node.y + node.r + 15}
+            y={node.y + node.r + 16}
             textAnchor="middle"
             className="graph-node__label"
           >

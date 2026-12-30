@@ -3,7 +3,6 @@ import BackToTop from './components/BackToTop';
 import Background from './components/Background';
 import Contact from './components/Contact';
 import Credentials from './components/Credentials';
-import CursorGlow from './components/CursorGlow';
 import Education from './components/Education';
 import Experience from './components/Experience';
 import Footer from './components/Footer';
@@ -21,7 +20,6 @@ export default function App() {
       </a>
 
       <Background />
-      <CursorGlow />
       <Navbar />
 
       <main id="main" tabIndex={-1}>
